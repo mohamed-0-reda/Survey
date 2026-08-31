@@ -1,0 +1,279 @@
+/* =========================================
+   Ultra-Premium VIP Theme
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Tajawal', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* خلفية داكنة فخمة مع إضاءة محيطية */
+  background-color: #050505;
+  background-image: radial-gradient(circle at 50% -20%, #1e1e1e 0%, #050505 80%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #e2e8f0;
+}
+
+.premium-card {
+  /* تأثير الزجاج الفاخر (Glassmorphism) */
+  background: rgba(25, 25, 25, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.15); /* إطار ذهبي خافت */
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+  width: 100%;
+  max-width: 520px;
+  padding: 45px 35px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* توهج ذهبي في أعلى الكارت */
+.gold-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #d4af37, #f3e5ab, #d4af37, transparent);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.header {
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  /* تأثير الذهب اللامع للنص */
+  background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 5px;
+}
+
+.header h2 {
+  color: #d4af37;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-top: 12px;
+  font-weight: 400;
+}
+
+.form-group {
+  margin-bottom: 24px;
+  text-align: right;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.input-row {
+  display: flex;
+  gap: 15px;
+}
+
+.half-width {
+  width: 50%;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+  width: 100%;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  appearance: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #64748b;
+}
+
+/* تنسيق خيارات القائمة المنسدلة لتناسب الدارك مود */
+.form-group select option {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.select-wrapper {
+  position: relative;
+}
+.select-wrapper::after {
+  content: "▼";
+  font-size: 0.7rem;
+  color: #d4af37;
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* تأثير عند الوقوف أو الكتابة داخل المربع */
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+  border-color: #d4af37;
+  background-color: rgba(212, 175, 55, 0.03);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+/* نجوم التقييم بنظام 3D خفيف */
+.rating-container {
+  display: flex;
+  justify-content: center;
+  flex-direction: row-reverse;
+  gap: 12px;
+  margin: 10px 0;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rating-container input { display: none; }
+.rating-container label {
+  font-size: 2.8rem;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.rating-container input:checked ~ label,
+.rating-container label:hover,
+.rating-container label:hover ~ label {
+  color: #ffd700;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3);
+  transform: scale(1.15);
+}
+
+/* زر الإرسال الملكي */
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #d4af37, #aa771c);
+  color: #050505;
+  border: none;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 15px;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* تأثير لمعان معدني يمر على الزر */
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
+}
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+  background: linear-gradient(135deg, #f3e5ab, #d4af37);
+}
+
+.btn-submit:disabled {
+  background: #333;
+  color: #666;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-submit:disabled::after {
+  display: none;
+}
+
+/* رسالة النجاح */
+.success-msg {
+  display: none;
+  padding: 40px 10px 20px;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  background: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  margin: 0 auto 25px;
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.success-msg h3 {
+  color: #ffffff;
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  font-weight: 900;
+}
+
+.success-msg p {
+  color: #94a3b8;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
